@@ -1,0 +1,36 @@
+# Layout at different sizes. One row = one test: the h1 is visible, the page does not
+# scroll sideways, and the header navigation has the expected shape.
+#
+#   layout: compact   links sit behind the "Open menu" button; with `nav` the row opens
+#                     the menu and expects those links
+#   layout: wide      `nav` links sit in the header and there is no menu button
+#
+# A row tagged @phone-only runs in the phone project. A row with `viewport` resizes the
+# desktop browser instead.
+
+- name: home page on a phone
+  route: /
+  layout: compact
+  tags: ["@phone-only"]
+  nav: [Today, Games, Talk to History, People, Blog, Pricing]
+
+- name: 29 February on a phone
+  route: /february-29/
+  layout: compact
+  tags: ["@phone-only"]
+
+- name: login page on a phone
+  route: /login
+  layout: compact
+  tags: ["@phone-only"]
+
+- name: home page in a tablet-width window
+  route: /
+  viewport: { width: 1024, height: 768 }
+  layout: compact
+  nav: [Today, Games, Talk to History, People, Blog, Pricing]
+
+- name: home page in a desktop window
+  route: /
+  layout: wide
+  nav: [Today, Games, Talk, People, Blog, Pricing]

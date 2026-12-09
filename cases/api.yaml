@@ -1,0 +1,24 @@
+# JSON endpoints the public pages call, read without signing in. One row = one GET against
+# the API host; the response must match the named zod contract in engine/api-schemas.ts.
+# `matches` is a subset the body must contain, `length` the size of a top-level array.
+#
+# Only endpoints a signed-out page calls by itself belong here, and only with GET.
+
+- name: notable events for 29 February (home page headlines)
+  path: /v2/dates/february-29/notable
+  schema: notableEvents
+  matches:
+    date: { slug: february-29, month: 2, day: 29, monthName: february }
+
+- name: a week of headlines (daily briefing)
+  path: /v2/headlines?days=7
+  schema: headlines
+  length: 7
+
+- name: featured event for a time zone (daily briefing)
+  path: /v2/content/featured-event?timezone=UTC
+  schema: featuredEvent
+
+- name: session lookup answers null for a visitor who is not signed in
+  path: /api/auth/get-session
+  schema: anonymousSession

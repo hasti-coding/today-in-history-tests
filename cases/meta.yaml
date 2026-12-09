@@ -1,0 +1,39 @@
+# SEO tags. One row = one test that reads the server HTML with scripts off, the way a
+# crawler does, and checks: html lang, title (regular expression), description length,
+# canonical (a site path), Open Graph (title, description and url must repeat the page's
+# own; type and image come from the row), twitter:card and the JSON-LD types.
+
+- name: home page
+  route: /
+  title: "^Today In History — What Happened On This Day$"
+  canonical: /
+  og: { type: website, image: "^https://.+/icon-sundial\\.png$" }
+  jsonLd: [WebSite]
+
+- name: daily briefing
+  route: /today/
+  title: "^What Happened Today in History \\| Today In History$"
+  canonical: /today/
+  og: { type: website, image: "^https://.+/og/today\\.svg$" }
+  jsonLd: [WebPage]
+
+- name: leap day page
+  route: /february-29/
+  title: "^What Happened on February 29\\? -- Today In History$"
+  canonical: /february-29/
+  og: { type: website, image: "^https://.+/icon-sundial\\.png$" }
+  jsonLd: [WebPage, FAQPage]
+
+- name: person profile
+  route: /people/cleopatra/
+  title: "^Cleopatra \\(d\\. 30 BC\\)$"
+  canonical: /people/cleopatra/
+  og: { type: website, image: "^https://.+/icon-sundial\\.png$" }
+  jsonLd: [Person]
+
+- name: games landing page
+  route: /games/
+  title: "^Daily History Games — Like Connections, But You Learn Something \\| Today In History$"
+  canonical: /games/
+  og: { type: website, image: "^https://.+/og/games\\.svg$" }
+  jsonLd: [CollectionPage]

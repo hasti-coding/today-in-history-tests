@@ -1,0 +1,21 @@
+# Accessibility scans (axe, WCAG 2.1 A and AA rules). One row = one test. The full axe
+# result is attached to the report every time.
+#
+#   failOn: impact levels that fail the row
+#   known:  rule ids that fail on this page today; they are reported but do not fail the
+#           row. When one stops failing the report says so and it can be removed here.
+
+- name: home page
+  route: /
+  failOn: [critical, serious]
+  known: [color-contrast]
+
+- name: 29 February
+  route: /february-29/
+  failOn: [critical, serious]
+  known: [color-contrast]
+
+- name: login page
+  route: /login
+  failOn: [critical, serious]
+  known: [color-contrast]
