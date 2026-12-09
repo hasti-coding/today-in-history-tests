@@ -1,0 +1,172 @@
+# Page structure. One row = one test that opens `route` and checks, in this order:
+# HTTP status (200 unless `status` says otherwise), title (a regular expression), the
+# landmarks (header, main navigation, main, footer unless `landmarks` narrows the list),
+# the h1, every listed heading, every listed link and every listed control.
+#
+# Text is matched exactly, by accessible name. Keep rows to structure that stays put;
+# daily content belongs in no row.
+
+- name: home page
+  route: /
+  title: "^Today In History — What Happened On This Day$"
+  h1: History that talks back.
+  headings:
+    - History, visualized
+    - History, brought to life
+    - Loved by history enthusiasts
+    - Take history everywhere.
+    - Your table is waiting
+  links:
+    - { name: Skip to main content, href: "#main-content" }
+    - { name: Today, href: /today/, within: main-nav }
+    - { name: Games, href: /games, within: main-nav }
+    - { name: Talk, href: /dinner-party, within: main-nav }
+    - { name: People, href: /people/, within: main-nav }
+    - { name: Blog, href: /blog/, within: main-nav }
+    - { name: Pricing, href: /pricing/, within: main-nav }
+    - { name: "Start a conversation — free", href: /onboarding, within: main }
+    - { name: Create free account, href: /register, within: main }
+    - { href: /months/, within: main }
+    - { name: Download on the App Store, href: "https://apps.apple.com/app/id312028507" }
+  controls:
+    - { role: button, name: Log in, within: main-nav }
+    - { role: button, name: "Search history (press / to focus)", within: header }
+
+- name: daily briefing landing page
+  route: /today/
+  title: "^What Happened Today in History \\| Today In History$"
+  h1: Today, in history.
+  headings:
+    - Today's lead story
+    - Coming up this week
+    - Get it delivered
+  links:
+    - name: Subscribe to daily email
+      href: /for/newsletter?ref=today&utm_source=today-page&utm_medium=cta&utm_campaign=newsletter
+      within: main
+
+- name: person profile
+  route: /people/cleopatra/
+  title: "^Cleopatra \\(d\\. 30 BC\\)$"
+  h1: Cleopatra
+  headings:
+    - Biography
+    - Timeline
+    - Talk to Cleopatra
+  links:
+    - { name: Home, href: /, within: breadcrumb }
+    - { name: People, href: /people/, within: breadcrumb }
+    - { href: "/talk?character=9&ref=person-page", within: main }
+
+- name: games landing page
+  route: /games/
+  title: "^Daily History Games — Like Connections, But You Learn Something \\| Today In History$"
+  h1: Daily history games. Like Connections, but you might actually learn something.
+  headings:
+    - Five games. Free every day.
+    - Before or After
+    - Real or Fake
+    - Who Am I
+    - History Map
+    - Born First
+    - Play in 60 seconds
+
+# Public entry screen of the games. The row only looks at the lobby; it never opens a game.
+- name: games arena lobby
+  route: /games/arena
+  title: "^Games Arena — Compete with History Buffs \\| Today In History$"
+  h1: The Arena
+  headings:
+    - Today's games
+    - Before or After
+    - Real or Fake
+    - Who Am I
+    - History Map
+    - Born First
+    - Your Arena
+  links:
+    - { name: Leaderboard, href: /games/leaderboard, within: main }
+    - { name: Sign in to save your points, href: "/login?redirect=/games", within: main }
+
+- name: dinner party landing page
+  route: /dinner-party/
+  title: "^Dinner Party — Talk to Historical Figures \\| From Today In History$"
+  h1: What if Einstein and Marie Curie sat at your table?
+  headings:
+    - Real conversations, real history
+    - Pick a table
+    - The Physics Table
+    - Build your own
+    - Your table is waiting
+  links:
+    - name: Start a Dinner Party
+      href: /talk/new?ref=dinner-party&utm_source=landing&utm_medium=cta&utm_campaign=dinner-party
+      within: main
+
+# The plan buttons start a checkout, so the row checks the page and leaves them alone.
+- name: pricing page
+  route: /pricing/
+  title: "^Today In History$"
+  h1: Unlock the full experience
+  headings:
+    - Annual
+    - Monthly
+    - Everything in Premium
+    - Compare plans
+    - Frequently asked questions
+
+- name: privacy policy
+  route: /privacy/
+  title: "^Privacy Policy$"
+  h1: Privacy Policy
+  headings:
+    - Information We Collect
+    - How We Use Your Information
+    - Cookies
+    - Your Rights
+
+- name: terms of service
+  route: /terms/
+  title: "^Terms of Service$"
+  h1: Terms of Service
+  headings:
+    - 1. Account Registration
+    - 3. Subscriptions and Payment
+    - 12. Governing Law
+
+- name: cookie policy
+  route: /cookies/
+  title: "^Cookie Policy$"
+  h1: Cookie Policy
+  headings:
+    - What Are Cookies
+    - Necessary Cookies
+    - Analytics Cookies
+    - Managing Your Preferences
+
+# The forms are checked for their fields only. Nothing is typed and nothing is submitted.
+- name: login page
+  route: /login
+  title: "^Sign In — Today In History$"
+  h1: Welcome back
+  links:
+    - { name: "Forgot password?", href: /forgot-password, within: main }
+    - { name: Sign up, href: /register, within: main }
+  controls:
+    - { role: textbox, name: Email, within: main }
+    - { role: textbox, name: Password, within: main }
+    - { role: button, name: Sign in, within: main }
+    - { role: button, name: Continue with Google, exact: false, within: main }
+
+- name: sign-up page
+  route: /register
+  title: "^Create Account — Today In History$"
+  h1: Create your account
+  links:
+    - { name: Log in, href: /login, within: main }
+  controls:
+    - { role: textbox, name: "Name (optional)", within: main }
+    - { role: textbox, name: Email, within: main }
+    - { role: textbox, name: Password, within: main }
+    - { role: button, name: Create account, within: main }
+    - { role: button, name: Continue with Google, exact: false, within: main }

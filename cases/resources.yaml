@@ -1,0 +1,27 @@
+# Static files next to the pages. One row = one GET that must answer 200 with the given
+# content type; `contains` lists text the body must include ({baseUrl} is available) and
+# `json` a subset the parsed body must match.
+
+- name: robots.txt allows crawling and points to the sitemap
+  path: /robots.txt
+  contentType: text/plain
+  contains:
+    - "User-agent: *"
+    - "Allow: /"
+    - "Sitemap: {baseUrl}/sitemap-index.xml"
+
+- name: sitemap index lists the sitemap file
+  path: /sitemap-index.xml
+  contentType: application/xml
+  contains:
+    - <sitemapindex
+    - "<loc>{baseUrl}/sitemap-0.xml</loc>"
+
+- name: web app manifest names the app
+  path: /manifest.json
+  contentType: application/json
+  json:
+    name: Today In History
+    short_name: TIH
+    start_url: /
+    display: standalone

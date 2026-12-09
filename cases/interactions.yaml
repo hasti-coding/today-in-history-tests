@@ -1,0 +1,62 @@
+# Things that happen on a page without leaving it. Same row format as navigation.yaml.
+# The rows open and close widgets only: nothing is typed into a form and nothing is sent.
+
+- name: Log in opens the sign-in dialog, switches to sign-up and closes on Escape
+  start: /cookies/
+  steps:
+    - click: { role: button, name: Log in, within: main-nav }
+    - expectVisible: { role: dialog, name: Welcome back }
+    - expectVisible:
+        role: textbox
+        name: Email
+        within: { role: dialog, name: Welcome back }
+    - expectVisible:
+        role: textbox
+        name: Password
+        within: { role: dialog, name: Welcome back }
+    - expectVisible:
+        role: button
+        name: Continue with Google
+        exact: false
+        within: { role: dialog, name: Welcome back }
+    - click:
+        role: button
+        name: Create an account
+        within: { role: dialog, name: Welcome back }
+    - expectVisible: { role: dialog, name: Create your account }
+    - expectVisible:
+        role: textbox
+        name: Name
+        within: { role: dialog, name: Create your account }
+    - press: Escape
+    - expectHidden: { role: dialog, name: Create your account }
+  expect:
+    path: /cookies/
+
+- name: header search opens on slash, closes on Escape and opens again from its button
+  start: /cookies/
+  steps:
+    - press: "/"
+    - expectFocused: { role: textbox, name: "Search 200K+ events...", within: search }
+    - press: Escape
+    - expectHidden: { role: search }
+    - click: { role: button, name: "Search history (press / to focus)", within: header }
+    - expectFocused: { role: textbox, name: "Search 200K+ events...", within: search }
+  expect:
+    path: /cookies/
+
+- name: cookie notice slides in with a link to the cookie policy
+  start: /privacy/
+  steps:
+    - expectInViewport: { role: dialog, name: Cookie consent }
+    - expectVisible:
+        role: link
+        name: Manage
+        href: /cookies/
+        within: { role: dialog, name: Cookie consent }
+    - expectVisible:
+        role: button
+        name: Accept
+        within: { role: dialog, name: Cookie consent }
+  expect:
+    path: /privacy/

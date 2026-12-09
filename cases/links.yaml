@@ -1,0 +1,15 @@
+# Link health. One row = one test: open `route`, collect the same-site links inside the
+# listed parts of the page and request each one once (HEAD). None may answer 4xx or 5xx.
+# `match` narrows the links by path; `min` and `max` bound how many the row expects.
+
+- name: header and footer links on the home page resolve
+  route: /
+  within: [header, footer]
+  min: 15
+
+- name: neighbouring days linked from 29 February resolve
+  route: /february-29/
+  within: [main]
+  match: "^/(january|february|march|april|may|june|july|august|september|october|november|december)-\\d{1,2}/$"
+  min: 7
+  max: 15

@@ -1,0 +1,77 @@
+# Click paths. One row = one test: open `start`, run `steps` in order, then check where
+# the visitor ended up (`expect`). A row without steps checks a redirect.
+#
+# Steps: click, press, expectVisible, expectHidden, expectInViewport, expectFocused.
+# Elements are found by role and accessible name, optionally `within` a part of the page
+# (header, main-nav, breadcrumb, main, footer, search, or { role, name }).
+
+- name: header Today link opens the daily briefing
+  start: /
+  steps:
+    - click: { role: link, name: Today, within: main-nav }
+  expect:
+    path: /today/
+    h1: Today, in history.
+
+- name: header Pricing link hands over to the app
+  start: /about/
+  steps:
+    - click: { role: link, name: Pricing, within: main-nav }
+  expect:
+    path: /pricing/
+    h1: Unlock the full experience
+
+- name: footer Privacy link opens the privacy policy
+  start: /cookies/
+  steps:
+    - click: { role: link, name: Privacy, within: footer }
+  expect:
+    path: /privacy/
+    h1: Privacy Policy
+
+- name: months index leads to February and on to 29 February
+  start: /months/
+  steps:
+    - click: { role: link, name: February, within: main }
+    - expectVisible: { role: heading, name: February, level: 1 }
+    - click: { role: link, name: February 29, exact: false, within: main }
+  expect:
+    path: /february-29/
+    h1: February 29
+
+- name: onboarding sends a signed-out visitor to the login page
+  start: /onboarding
+  expect:
+    path: /login
+    h1: Welcome back
+
+- name: account address shows settings behind a sign-in prompt
+  start: /account
+  expect:
+    path: /settings
+    title: "^Settings — Today In History$"
+    visible:
+      - { role: dialog, name: Sign in to view settings }
+      - role: button
+        name: Sign in
+        within: { role: dialog, name: Sign in to view settings }
+
+- name: starting a conversation asks a signed-out visitor to sign in
+  start: /talk/new
+  expect:
+    path: /talk/new
+    headings:
+      - Sign in to continue
+    visible:
+      - { role: button, name: Log in, within: main }
+      - { role: button, name: Create free account, within: main }
+
+- name: phone menu leads to the daily briefing
+  start: /about/
+  tags: ["@phone-only"]
+  steps:
+    - click: { role: button, name: Open menu, within: header }
+    - click: { role: link, name: Today, within: header }
+  expect:
+    path: /today/
+    h1: Today, in history.
