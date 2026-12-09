@@ -1,0 +1,27 @@
+# Signed-in scaffold. Same row format as navigation.yaml. The suite needs a test account
+# (E2E_EMAIL and E2E_PASSWORD) and is skipped without one.
+#
+# Status: these rows have not been run against an account yet. Both rest on what the
+# signed-out site shows: the account link that sits hidden in the site header until a
+# session exists, and the sign-in prompt that covers settings for a visitor without one.
+# Confirm them on the first run with credentials before adding more rows.
+#
+# Read-only like every other catalogue: a row here may look, never change anything.
+
+- name: site header shows the account link in place of Log in
+  start: /cookies/
+  expect:
+    visible:
+      - { role: link, href: /account, within: main-nav }
+    hidden:
+      - { role: button, name: Log in, within: main-nav }
+
+- name: account link in the site header opens settings
+  start: /cookies/
+  steps:
+    - click: { role: link, href: /account, within: main-nav }
+  expect:
+    path: /settings
+    title: "^Settings — Today In History$"
+    hidden:
+      - { role: dialog, name: Sign in to view settings }
