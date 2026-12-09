@@ -1,0 +1,64 @@
+# Date-addressed pages: /<month>-<day>/, for example /february-29/.
+#
+# `day` describes once what every day page must show. Strings may use {date} (February 29),
+# {slug} (february-29), {month}, {monthSlug}, {previous}, {previousSlug}, {next}, {nextSlug}
+# and {baseUrl}. `missing` describes the answer for a date that is not on the calendar.
+#
+# One row under `cases` = one test.
+#   date: MM-DD     a fixed day; state its neighbours in `previous` and `next`
+#   date: today     the current date (UTC); neighbours follow from the calendar
+#   missing: slug   an address that must not exist
+
+day:
+  title: "What Happened on {date}? -- Today In History"
+  h1: "{date}"
+  canonical: "{baseUrl}/{slug}/"
+  headings:
+    - Historical events
+    - "Born on {date}"
+    - "Died on {date}"
+    - Holidays & observances
+    - Explore nearby dates
+  links:
+    - { name: Home, href: /, within: breadcrumb }
+    - { name: "{month}", href: "/months/{monthSlug}/", within: breadcrumb }
+    - { name: "← {previous}", href: "/{previousSlug}/", within: main }
+    - { name: "{next} →", href: "/{nextSlug}/", within: main }
+    - { name: All dates, href: /months/, within: main }
+    - { href: "#section-events", within: main }
+    - { href: "#section-births", within: main }
+    - { href: "#section-deaths", within: main }
+    - { href: "#section-holidays", within: main }
+    - { href: "/birthday/{slug}/", within: main }
+  linkGroups:
+    - { hrefPrefix: /events/, min: 5 }
+
+missing:
+  status: 404
+  title: Page Not Found | Today In History
+  h1: Lost in the annals of time
+  links:
+    - { name: "Explore today's events", href: /, within: main }
+
+cases:
+  - name: 1 January follows 31 December
+    date: 01-01
+    previous: 12-31
+    next: 01-02
+
+  - name: 29 February sits between 28 February and 1 March
+    date: 02-29
+    previous: 02-28
+    next: 03-01
+    tags: ["@phone"]
+
+  - name: 31 December leads on to 1 January
+    date: 12-31
+    previous: 12-30
+    next: 01-01
+
+  - name: today's date has a page
+    date: today
+
+  - name: 30 February is not a page
+    missing: february-30

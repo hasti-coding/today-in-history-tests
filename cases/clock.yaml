@@ -1,0 +1,95 @@
+# Which day does the site call "today"?
+#
+# The site works it out in the browser, from the visitor's own clock and time zone. Each
+# row opens a surface as a visitor in `timeZone` with the browser clock pinned to `now`,
+# and the page must show the local date given in `expect`.
+#
+#   now: an instant in UTC, or `real` to leave the clock alone
+#   expect: the visitor's local date at that instant (YYYY-MM-DD). The loader checks it
+#           against the time zone database, so a wrong date is caught before any test runs.
+#           Leave it out with `now: real`; the date is then worked out at run time.
+#   follow: true to also click the surface's "today" link and check where it lands
+#
+# `surfaces` lists the places where the site shows today's date. Strings may use {date}
+# (February 29), {slug} (february-29), {year}, {month}, {monthSlug} and {baseUrl}.
+
+surfaces:
+  home:
+    route: /
+    text:
+      - "{date}, {year}"
+    headings:
+      - "On This Day: {date}"
+    links:
+      - { name: "See {date} in history", href: "/{slug}", within: main }
+    linkGroups:
+      - { underHeading: "On This Day: {date}", hrefPrefix: /events/, min: 1 }
+    requests:
+      - /v2/dates/{slug}/notable
+    follow:
+      link: "See {date} in history"
+      path: "/{slug}"
+      h1: "{date}"
+
+  briefing:
+    route: /today/
+    text:
+      - The most significant events that happened on {date}. Updated every morning.
+    links:
+      - name: Read today's full briefing
+        href: "/{slug}?ref=today-page&utm_source=today&utm_medium=cta"
+        within: main
+
+  app-header:
+    route: /login
+    links:
+      - { name: Today, href: "/{slug}", within: main-nav }
+
+cases:
+  - name: leap day at noon UTC is 29 February
+    surface: home
+    timeZone: UTC
+    now: "2024-02-29T12:00:00Z"
+    expect: "2024-02-29"
+    follow: true
+
+  - name: half past midnight UTC on New Year's Day is 1 January
+    surface: home
+    timeZone: UTC
+    now: "2025-01-01T00:30:00Z"
+    expect: "2025-01-01"
+
+  - name: the same instant in Los Angeles is still 31 December
+    surface: home
+    timeZone: America/Los_Angeles
+    now: "2025-01-01T00:30:00Z"
+    expect: "2024-12-31"
+
+  - name: leap day noon UTC is already 1 March on Kiritimati
+    surface: home
+    timeZone: Pacific/Kiritimati
+    now: "2024-02-29T12:00:00Z"
+    expect: "2024-03-01"
+
+  - name: home page at the real time in Tokyo
+    surface: home
+    timeZone: Asia/Tokyo
+    now: real
+    tags: ["@phone"]
+
+  - name: briefing on New Year's Eve afternoon in Kolkata
+    surface: briefing
+    timeZone: Asia/Kolkata
+    now: "2025-12-31T12:00:00Z"
+    expect: "2025-12-31"
+
+  - name: briefing at the real time in New York
+    surface: briefing
+    timeZone: America/New_York
+    now: real
+
+  - name: app header on leap day in Pago Pago
+    surface: app-header
+    timeZone: Pacific/Pago_Pago
+    now: "2024-02-29T12:00:00Z"
+    expect: "2024-02-29"
