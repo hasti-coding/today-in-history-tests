@@ -204,6 +204,13 @@ based on. They follow the same read-only rules as everything else.
 
 Variables are validated in `engine/env.ts`; a malformed value stops the run with a message.
 
+## ci
+
+`.github/workflows/verify.yml` runs on every push and pull request without touching the
+site: `npm ci`, `biome ci`, the type check, `npm run cases:check` and
+`npx playwright test --list`. Started by hand (`workflow_dispatch`), it runs the live
+suite on desktop Chromium and uploads the HTML report as an artifact.
+
 ## license
 
 MIT, see `LICENSE`.
